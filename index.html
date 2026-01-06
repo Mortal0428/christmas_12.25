@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stardust Christmas Tree</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- MediaPipe CDN (must be loaded before app) -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div id="loading">
+        <div class="loader"></div>
+        <div class="loading-text">Gathering Stardust...</div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="ui-container">
+        <div class="ui-container">
+
+
+            <div class="controls-text">
+                <select id="text-slot" class="slot-select">
+                    <option value="text_huang">手势 1 (☝️)</option>
+                    <option value="text_birthday">手势 2 (✌️)</option>
+                    <option value="text_anniv">手势 3 (🤟)</option>
+                </select>
+                <input type="text" id="custom-text" placeholder="输入文字..." maxlength="8">
+                <button id="btn-update-text" class="icon-btn">更新</button>
+            </div>
+
+            <div class="controls">
+                <input type="file" id="file-input" accept="image/*" multiple style="display: none;">
+                <button id="btn-upload" class="icon-btn">📷 Add Photos</button>
+                <button id="btn-music" class="icon-btn">🎵 Play Music</button>
+                <button id="btn-gesture" class="icon-btn">🪄 Hand Control</button>
+                <p class="hint">Click particles to change shape | Click photos to view</p>
+            </div>
+        </div>
+
+        <!-- Gesture HUD -->
+        <div id="gesture-status" class="hidden">Initializing...</div>
+
+        <!-- Hidden Video for MediaPipe -->
+        <video id="input-video" playsinline muted></video>
+
+        <!-- Photo Overlay -->
+        <div id="photo-overlay" class="hidden">
+            <div class="overlay-content">
+                <img id="overlay-img" src="" alt="Memory">
+                <button id="btn-close">Close</button>
+            </div>
+        </div>
+
+        <audio id="bgm" src="https://assets.mixkit.co/music/preview/mixkit-christmas-magic-2826.mp3" loop></audio>
+
+        <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
