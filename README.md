@@ -1,146 +1,72 @@
-# 🎄 星尘圣诞树 - 产品使用说明书
+# christmas_12.25 · 星尘圣诞树
 
-## 产品简介
+基于 Three.js 的 3D 交互式圣诞树网页应用：8000+ 粒子组成动态圣诞树，支持摄像头手势控制、照片悬挂展示与自定义粒子文字效果。
 
-星尘圣诞树是一款基于 Three.js 的 3D 交互式圣诞树应用，支持手势控制、照片展示和自定义粒子文字效果。
+[![GitHub stars](https://img.shields.io/github/stars/Mortal0428/christmas_12.25?style=flat-square)](https://github.com/Mortal0428/christmas_12.25/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/Mortal0428/christmas_12.25?style=flat-square)](https://github.com/Mortal0428/christmas_12.25/forks)
+[![Last commit](https://img.shields.io/github/last-commit/Mortal0428/christmas_12.25?style=flat-square)](https://github.com/Mortal0428/christmas_12.25/commits)
+[![Repo size](https://img.shields.io/github/repo-size/Mortal0428/christmas_12.25?style=flat-square)](https://github.com/Mortal0428/christmas_12.25)
 
----
+## 功能特性
 
-## 功能一览
+- **3D 粒子圣诞树**：Three.js 渲染的动态粒子树，点击可在「圣诞树 ↔ 散开 ↔ 文字」状态间切换。
+- **手势控制**：MediaPipe Hands 识别摄像头手势——握拳恢复树形、张开手掌散开粒子、单指/双指/三指显示三组粒子文字、左右挥手旋转场景、捏合放大照片（手势保持约 0.4 秒识别，避免误触发）。
+- **照片展示**：上传照片（支持多选）悬挂到圣诞树上，悬停轻微放大，捏合手势大幅放大查看。
+- **自定义粒子文字**：页面顶部选择手势槽位并输入文字（支持中文，最多 8 个字符），粒子会组成文字形状；设置自动保存到浏览器，刷新后恢复。
+- **场景交互**：鼠标/触摸拖动旋转视角、滚轮缩放、点击照片放大；可开关背景音乐。
+- **动画与部署**：GSAP 驱动动画，Vite 构建，附带 Dockerfile（Node 构建 + Nginx 托管）。
 
-| 功能 | 说明 |
-|------|------|
-| 🎄 3D 圣诞树 | 由 8000+ 粒子组成的动态圣诞树 |
-| 🖐️ 手势控制 | 通过摄像头识别手势，控制树的形态 |
-| 📷 照片展示 | 上传照片悬挂在圣诞树上 |
-| ✨ 粒子文字 | 自定义文字，粒子会组成文字形状 |
-| 🔄 场景旋转 | 支持鼠标拖动和手势挥动旋转 |
+## 快速开始
 
----
+环境要求：Node.js（Docker 构建使用 Node 18）、支持 WebGL 的现代浏览器（Chrome / Edge / Safari）；手势功能需要 HTTPS 环境与摄像头权限。
 
-## 基础操作
-
-### 鼠标/触摸操作
-- **拖动**：旋转视角
-- **滚轮**：缩放视角
-- **点击圣诞树**：切换状态（圣诞树 ↔ 散开 ↔ 文字）
-- **点击照片**：放大查看
-
-### 按钮功能
-| 按钮 | 功能 |
-|------|------|
-| 📷 添加照片 | 上传照片到圣诞树 |
-| 🎵 播放音乐 | 开启/关闭背景音乐 |
-| 🖐️ 手势控制 | 开启摄像头手势识别 |
-
----
-
-## 手势控制指南
-
-开启摄像头后，可使用以下手势：
-
-### 状态切换手势
-| 手势 | 动作 | 效果 |
-|------|------|------|
-| ✊ 握拳 | 五指握紧 | 恢复圣诞树形态 |
-| 🖐️ 张开手掌 | 五指张开 | 粒子散开模式 |
-| ☝️ 单指 | 伸出食指 | 显示文字 1（默认：黄文轩） |
-| ✌️ 双指 | 伸出两指 | 显示文字 2（默认：生日快乐） |
-| 🤟 三指 | 伸出三指 | 显示文字 3（默认：七周年快乐） |
-
-### 交互手势
-| 手势 | 动作 | 效果 |
-|------|------|------|
-| 👋 左挥 | 手掌向左滑动 | 场景顺时针旋转 |
-| 👋 右挥 | 手掌向右滑动 | 场景逆时针旋转 |
-| 🤏 捏合 | 拇指食指捏合 | 放大选中的照片 |
-
-> **提示**：手势需要保持约 0.4 秒才会被识别，避免误触发。
-
----
-
-## 自定义粒子文字
-
-### 修改步骤
-1. 在页面顶部找到**下拉菜单**和**输入框**
-2. 选择要修改的手势槽位：
-   - 手势 1 (☝️)
-   - 手势 2 (✌️)
-   - 手势 3 (🤟)
-3. 输入自定义文字（支持中文，最多 8 个字符）
-4. 点击 **[更新]** 按钮
-
-### 保存说明
-- 文字修改会**自动保存**到浏览器
-- 刷新页面后，之前设置的文字会自动恢复
-- 不同设备/浏览器的设置相互独立
-
----
-
-## 照片功能
-
-### 上传照片
-1. 点击 **[📷 添加照片]** 按钮
-2. 选择图片文件（支持多选）
-3. 照片会自动悬挂到圣诞树上
-
-### 查看照片
-- **悬停**：照片会轻微放大
-- **捏合手势**：照片会大幅放大供查看
-- **松开**：照片恢复原始大小
-
----
-
-## 部署说明
-
-### 本地运行
 ```bash
+git clone https://github.com/Mortal0428/christmas_12.25.git
+cd christmas_12.25
 npm install
-npm run dev
+npm run dev        # 开发服务器，默认 http://localhost:5173
 ```
 
-### 打包发布
+打包与预览：
+
 ```bash
-npm run build
+npm run build      # 生成 dist/，可部署到任意静态托管服务
+npm run preview
 ```
-生成的 `dist` 文件夹可部署到任意静态托管服务。
 
-### 推荐托管平台
-| 平台 | 特点 |
-|------|------|
-| 腾讯云 COS | 国内访问快，需实名 |
-| Surge.sh | 命令行部署，简单快捷 |
-| Vercel | 功能强大，需 Git |
+Docker 部署：
 
----
+```bash
+docker build -t christmas-tree .
+docker run -p 8080:80 christmas-tree
+# 打开 http://localhost:8080
+```
 
-## 系统要求
+> 部署提示：确保 `index.html` 位于托管根目录而非子文件夹；手机使用手势功能时必须通过 `https://` 访问。
 
-- **浏览器**：Chrome / Edge / Safari（需支持 WebGL）
-- **手势功能**：需要 HTTPS 环境和摄像头权限
-- **推荐配置**：独立显卡可获得更流畅体验
+## 项目结构
 
----
+```text
+christmas_12.25/
+├── index.html                  # 页面入口
+├── package.json                # three / @mediapipe/hands / gsap，Vite 脚本
+├── vite.config.js              # Vite 配置（端口 5173，输出 dist）
+├── Dockerfile                  # Node 构建 + Nginx 托管
+├── docs/ORIGINAL-README.md     # 标准化前的原 README 存档（产品使用说明书）
+└── src/
+    ├── main.js                 # 应用入口，初始化 World
+    ├── World/
+    │   ├── World.js            # 场景主体
+    │   ├── components/GeometricTree.js  # 粒子圣诞树组件
+    │   └── systems/interaction.js       # 交互系统
+    ├── input/GestureTracker.js # MediaPipe 手势识别
+    └── styles/style.css        # 页面样式
+```
 
-## 常见问题
+## 文档
 
-### Q: 手势识别不灵敏？
-A: 确保光线充足，手部在摄像头画面中清晰可见。保持手势约 0.5 秒。
+- [原 README 存档（产品使用说明书）](docs/ORIGINAL-README.md)：完整的手势对照表、粒子文字自定义、照片功能、部署与常见问题说明。
 
-### Q: 部署后页面空白？
-A: 检查 `index.html` 是否在存储桶根目录，而非子文件夹内。
+## 许可证
 
-### Q: 手机无法使用手势？
-A: 手势功能需要 HTTPS 环境。请确保网站使用 `https://` 访问。
-
----
-
-## 版本信息
-
-- **版本**：1.0.0
-- **技术栈**：Three.js + MediaPipe + GSAP
-- **更新日期**：2024-12
-
----
-
-🎄 **祝您使用愉快！**
+本仓库未声明开源许可证（无 LICENSE 文件），默认保留全部权利；如需使用请先联系作者。
